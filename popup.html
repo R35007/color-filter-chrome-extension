@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-theme="system" data-resolved-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Color Filter</title>
+    <link rel="stylesheet" href="styles/popup.css">
+    <script src="js/popup/theme-boot.js"></script>
+    <script type="module" src="js/popup/main.js"></script>
+</head>
+
+<body>
+    <main class="popup" id="maincontent">
+        <header class="popup-header">
+            <div>
+                <p class="eyebrow">PAGE COLOR LAB</p>
+                <h1>Color Filter</h1>
+            </div>
+            <div class="header-actions">
+                <span class="applied-status" id="appliedStyleStatus" role="img" hidden></span>
+                <button class="theme-button" id="themeButton" type="button"
+                    aria-label="Theme: System. Activate to change theme.">
+                    <span aria-hidden="true" id="themeIcon">▧</span>
+                    <span id="themeLabel">System</span>
+                </button>
+            </div>
+        </header>
+
+        <nav class="tabs" role="tablist" aria-label="Settings scope">
+            <button class="tab" id="tab-page" type="button" role="tab" aria-selected="true" aria-controls="panel-page"
+                tabindex="0">Current page</button>
+            <button class="tab" id="tab-global" type="button" role="tab" aria-selected="false"
+                aria-controls="panel-global" tabindex="-1">Global</button>
+        </nav>
+
+        <section class="panel" id="panel-page" role="tabpanel" aria-labelledby="tab-page">
+            <p class="scope-status" id="pageStatus" role="status">Loading page settings…</p>
+            <fieldset class="filter-fieldset">
+                <legend>
+                    <span>Predefined filter</span>
+                    <button class="expand-filter-button" id="pageExpandFilters" type="button">Expand</button>
+                </legend>
+                <div class="filter-picker" id="pageFilterPicker" role="radiogroup" aria-label="Current page filters">
+                </div>
+            </fieldset>
+            <fieldset class="adjustments-fieldset">
+                <legend>
+                    <span>Adjustments</span>
+                    <span class="invert-slot" id="pageInvertSlot"></span>
+                </legend>
+                <div id="pageControls" class="controls-grid"></div>
+            </fieldset>
+            <footer class="panel-footer">
+                <label class="remember-control" id="rememberRow">
+                    <input id="rememberPage" type="checkbox" role="switch">
+                    <span>Remember for this site</span>
+                </label>
+                <button class="reset-button" id="resetPage" type="button">Reset page</button>
+            </footer>
+        </section>
+
+        <section class="panel" id="panel-global" role="tabpanel" aria-labelledby="tab-global" hidden>
+            <p class="scope-status" id="globalStatus">Applies to pages without a saved page setting.</p>
+            <fieldset class="filter-fieldset">
+                <legend>
+                    <span>Predefined filter</span>
+                    <button class="expand-filter-button" id="globalExpandFilters" type="button">Expand</button>
+                </legend>
+                <div class="filter-picker" id="globalFilterPicker" role="radiogroup" aria-label="Global filters"></div>
+            </fieldset>
+            <fieldset class="adjustments-fieldset">
+                <legend>
+                    <span>Adjustments</span>
+                    <span class="invert-slot" id="globalInvertSlot"></span>
+                </legend>
+                <div id="globalControls" class="controls-grid"></div>
+            </fieldset>
+            <footer class="panel-footer">
+                <span class="footer-note">Used as the starting point for new page settings.</span>
+                <button class="reset-button" id="resetGlobal" type="button">Reset global</button>
+            </footer>
+        </section>
+
+        <section class="filter-expanded" id="filterExpandedView" role="dialog" aria-modal="true"
+            aria-labelledby="expandedFilterTitle" aria-describedby="expandedFilterHelp" hidden>
+            <header class="expanded-filter-header">
+                <button class="expanded-back-button" id="expandedFilterBack" type="button">← Back</button>
+                <div>
+                    <h2 id="expandedFilterTitle">Choose a filter</h2>
+                    <p id="expandedFilterHelp">Choose one filter, then select OK to apply it.</p>
+                </div>
+            </header>
+            <div class="expanded-filter-grid" id="expandedFilterGrid" role="radiogroup" aria-label="Predefined filters">
+            </div>
+            <footer class="expanded-filter-footer">
+                <button class="reset-button" id="expandedFilterCancel" type="button">Cancel</button>
+                <button class="confirm-button" id="expandedFilterOk" type="button">OK</button>
+            </footer>
+        </section>
+
+        <p class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div class="svg-definitions" id="filterDefinitions" aria-hidden="true"></div>
+    </main>
+</body>
+
+</html>

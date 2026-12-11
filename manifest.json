@@ -1,0 +1,48 @@
+{
+    "manifest_version": 3,
+    "name": "Color Filter",
+    "version": "0.1.0",
+    "minimum_chrome_version": "123",
+    "description": "Dark mode, invert colors, sepia, grayscale and 30+ color presets for any site. Tune brightness and contrast per page or globally.",
+    "icons": {
+        "16": "assets/icons/icon16.png",
+        "32": "assets/icons/icon32.png",
+        "48": "assets/icons/icon48.png",
+        "128": "assets/icons/icon128.png"
+    },
+    "permissions": [
+        "storage",
+        "scripting",
+        "activeTab"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "background": {
+        "service_worker": "js/background.js",
+        "type": "module"
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Color Filter",
+        "default_icon": {
+            "16": "assets/icons/icon16.png",
+            "32": "assets/icons/icon32.png"
+        }
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "js/shared/filters.svg.js",
+                "js/shared/settings.js",
+                "js/shared/filter-string.js",
+                "js/content/content.js"
+            ],
+            "run_at": "document_start",
+            "all_frames": false
+        }
+    ]
+}
